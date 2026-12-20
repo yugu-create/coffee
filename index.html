@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+   <meta charset="UTF-8">
+   <title>ÉCLAT COFFEE | 一杯の、その先にある感動を。</title>
+   <meta name="claude:search"
+      content="スペシャルティコーヒー焙煎所「ÉCLAT COFFEE」の紹介サイト。スライドショーのヒーロー、焙煎のこだわり、コーヒー豆の詳細モーダル、よくある質問のアコーディオンを備えたランディングページ。ダークブラウンとクリーム色の落ち着いた配色。">
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap"
+      rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+   <header class="hd">
+      <div class="wrap in">
+         <a href="#top" class="logo">ÉCLAT COFFEE<small>SPECIALTY COFFEE ROASTERS</small></a>
+         <nav class="nav" id="nav" aria-label="メインメニュー">
+            <ul>
+               <li style="--n:0"><a href="#top">HOME</a></li>
+               <li style="--n:1"><a href="#about">ABOUT</a></li>
+               <li style="--n:2"><a href="#coffee">COFFEE</a></li>
+               <li style="--n:3"><a href="#craft">OUR CRAFT</a></li>
+               <li style="--n:4"><a href="#faq">FAQ</a></li>
+               <li style="--n:5"><a href="#contact">CONTACT</a></li>
+               <li style="--n:6" class="sp"><a href="store.html">ONLINE STORE</a></li>
+            </ul>
+         </nav>
+         <div class="hd-r">
+            <a href="store.html" class="btn shop">ONLINE STORE</a>
+            <a href="cart.html" class="cartlink" aria-label="カート"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cl">CART</span><span class="cnt" hidden>0</span></a>
+            <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"
+               aria-controls="nav"><span></span><span></span><span></span></button>
+         </div>
+      </div>
+   </header>
+
+   <!-- スライドショー(ヒーロー) -->
+   <section class="hero" id="top" aria-roledescription="carousel" aria-label="メインビジュアル">
+      <div class="slide active">
+         <div class="pxw"><img src="a.png" alt=""></div>
+         <div class="tx">
+            <div class="brand">ÉCLAT COFFEE</div>
+            <div class="sub">SPECIALTY COFFEE ROASTERS</div>
+            <h1 class="split">一杯の、<br>その先にある感動を。</h1>
+            <div class="bey">Beyond the Ordinary.</div>
+            <p class="lead">世界各地から選び抜いた豆と、丁寧な焙煎。産地が育んだ個性を、一杯のコーヒーに込めて。
+               日常に、まだ知らないコーヒーの豊かさを。</p>
+         </div>
+      </div>
+      <div class="slide">
+         <div class="pxw"><img data-speed="0.18" src="b.png" alt=""></div>
+         <div class="tx">
+            <div class="brand">ROAST</div>
+            <div class="sub">豆の個性を、焙煎で引き出す</div>
+            <h2 class="split">一粒一粒に、向き合う。</h2>
+            <p class="lead">豆の個性を見極め、最適な味わいへ。<br>その一釜に込める、私たちのこだわり。</p>
+         </div>
+      </div>
+      <div class="slide">
+         <div class="pxw"><img data-speed="0.18" src="c.png" alt=""></div>
+         <div class="tx">
+            <div class="brand">BREW</div>
+            <div class="sub">淹れる時間まで、おいしく</div>
+            <h2 class="split">朝の一杯が、<br>一日をやわらかくする。</h2>
+            <p class="lead">焙煎したての豆を、ご自宅へ。<br>いつもの一杯に、特別な輝きを。</p>
+            <div class="btns"><a href="#coffee" class="btn fill">VIEW COFFEE</a></div>
+         </div>
+      </div>
+      <div class="ctl">
+         <div class="dots" role="tablist" aria-label="スライドの切り替え"></div>
+         <div class="arrs"><button class="arr" id="prev" aria-label="前のスライド">&#8249;</button><button class="arr"
+               id="next" aria-label="次のスライド">&#8250;</button></div>
+      </div>
+   </section>
+
+   <div class="marq" aria-hidden="true">
+      <div>
+         <span>SINGLE ORIGIN</span><span>FRESHLY ROASTED</span><span>HAND DRIP</span><span>BEYOND THE ORDINARY</span>
+         <span>SINGLE ORIGIN</span><span>FRESHLY ROASTED</span><span>HAND DRIP</span><span>BEYOND THE ORDINARY</span>
+      </div>
+   </div>
+
+   <section class="sec" id="about">
+      <div class="wrap about">
+         <div class="ph">
+            <div class="pxw"><img data-speed="0.12" src="d.png" alt=""></div>
+         </div>
+         <div>
+            <p class="label">ABOUT US</p>
+            <h2 class="t split">コーヒーの個性と、<br>真摯に向き合う。</h2>
+            <p>私たちが大切にしているのは、コーヒー豆が持つ本来の個性です。農園や品種、土壌、生産者の想いを知り、豆ごとに最適な焙煎を探ります。一杯を飲み終えたあとも、ふとした時間に思い出していただけるコーヒーを目指しています。
+            </p>
+            <a href="#craft" class="btn dk">BRAND STORY</a>
+         </div>
+      </div>
+   </section>
+
+   <section class="sec" id="coffee" style="background:var(--paper)">
+      <div class="wrap cap">
+         <p class="label">OUR COFFEE</p>
+         <h2 class="t split">世界の個性を、一杯に。</h2>
+         <p class="jp">SINGLE ORIGIN / BLEND / SEASONAL</p>
+         <div class="items">
+            <button class="card" data-modal data-id="ethiopia" data-name="ETHIOPIA YIRGACHEFFE" data-roast="LIGHT ROAST"
+               data-notes="ジャスミン、レモン、ピーチ" data-price="1,480"
+               data-desc="エチオピア南部の高地で育った豆。花のような香りと、紅茶を思わせる軽やかな酸味が特徴です。ハンドドリップで丁寧に淹れると、香りがいっそう広がります。"
+               data-img="e.png">
+               <div class="pic"><img src="e.png" alt=""></div>
+               <div class="b">
+                  <h3>ETHIOPIA YIRGACHEFFE</h3>
+                  <p class="nt">Light Roast | ジャスミン / レモン / ピーチ</p><span class="more">DETAIL</span>
+               </div>
+            </button>
+            <button class="card" data-modal data-id="colombia" data-name="COLOMBIA HUILA" data-roast="MEDIUM ROAST"
+               data-notes="キャラメル、オレンジ、ナッツ" data-price="1,380"
+               data-desc="コロンビア南部ウイラ県の豆。甘みと酸味のバランスがよく、毎日飲んでも飽きのこない味わいです。ミルクとの相性も良好です。"
+               data-img="f.png">
+               <div class="pic"><img src="f.png" alt=""></div>
+               <div class="b">
+                  <h3>COLOMBIA HUILA</h3>
+                  <p class="nt">Medium Roast | キャラメル / オレンジ / ナッツ</p><span class="more">DETAIL</span>
+               </div>
+            </button>
+            <button class="card" data-modal data-id="guatemala" data-name="GUATEMALA ANTIGUA" data-roast="MEDIUM-DARK ROAST"
+               data-notes="ダークチョコレート、ココア、スパイス" data-price="1,380"
+               data-desc="火山に囲まれたアンティグア地区の豆。深いコクとチョコレートのような余韻があり、ゆったり過ごす夜におすすめです。"
+               data-img="g.png">
+               <div class="pic"><img src="g.png" alt=""></div>
+               <div class="b">
+                  <h3>GUATEMALA ANTIGUA</h3>
+                  <p class="nt">Medium-Dark Roast | チョコレート / ココア / スパイス</p><span class="more">DETAIL</span>
+               </div>
+            </button>
+         </div>
+      </div>
+   </section>
+
+   <section class="sec craft" id="craft">
+      <div class="bg pxw"><img data-speed="0.2" src="images/craft-bg.jpg" alt=""></div>
+      <div class="wrap cap">
+         <p class="label">OUR CRAFT</p>
+         <h2 class="t split">一杯の品質を、細部にまで。</h2>
+         <div class="steps">
+            <div class="step">
+               <div class="ph">
+                  <div class="pxw"><img data-speed="0.08" src="h.png" alt=""></div>
+               </div>
+               <h3>SELECT　豆を選ぶ</h3>
+               <p>品種、産地、精製方法、味わいを確認して選定</p>
+            </div>
+            <div class="step">
+               <div class="ph">
+                  <div class="pxw"><img data-speed="0.08" src="b.png" alt=""></div>
+               </div>
+               <h3>ROAST　個性を引き出す</h3>
+               <p>豆ごとにプロファイルを設計し、一釜ずつ焙煎</p>
+            </div>
+            <div class="step">
+               <div class="ph">
+                  <div class="pxw"><img data-speed="0.08" src="i.png" alt=""></div>
+               </div>
+               <h3>BREW　一杯を仕上げる</h3>
+               <p>温度と時間を測り、豆本来の個性を引き出します。</p>
+            </div>
+         </div>
+         <a href="#faq" class="btn">OUR COMMITMENT</a>
+      </div>
+   </section>
+
+   <section class="sec" id="faq">
+      <div class="wrap">
+         <div class="cap">
+            <p class="label">FAQ</p>
+            <h2 class="t split" style="margin-bottom:40px">よくあるご質問</h2>
+         </div>
+         <div class="faq">
+            <div class="acc"><button aria-expanded="false" aria-controls="f1" id="b1">豆と粉、どちらで注文できますか？</button>
+               <div class="pn" id="f1" role="region" aria-labelledby="b1">
+                  <div>
+                     <p>豆のままと、挽いた状態のどちらも選べます。ドリッパーやプレスなど、お使いの器具に合わせた挽き目をご指定ください。</p>
+                  </div>
+               </div>
+            </div>
+            <div class="acc"><button aria-expanded="false" aria-controls="f2" id="b2">焙煎してからどれくらいで届きますか？</button>
+               <div class="pn" id="f2" role="region" aria-labelledby="b2">
+                  <div>
+                     <p>ご注文を受けてから焙煎し、翌営業日から3営業日以内に発送します。</p>
+                  </div>
+               </div>
+            </div>
+            <div class="acc"><button aria-expanded="false" aria-controls="f3" id="b3">おすすめの淹れ方を教えてください。</button>
+               <div class="pn" id="f3" role="region" aria-labelledby="b3">
+                  <div>
+                     <p>浅煎りは88〜92℃のお湯で、深煎りは82〜86℃で淹れると味が安定します。豆15gに対してお湯250mlが目安です。</p>
+                  </div>
+               </div>
+            </div>
+            <div class="acc"><button aria-expanded="false" aria-controls="f4" id="b4">ギフト包装はできますか？</button>
+               <div class="pn" id="f4" role="region" aria-labelledby="b4">
+                  <div>
+                     <p>専用のギフトボックスと、メッセージカードをご用意しています。ご注文時にお選びください。</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+
+   <footer id="contact">
+      <div class="wrap">
+         <div class="logo">ÉCLAT COFFEE</div>
+         <p>一杯の、その先にある感動を。</p>
+         <p>© ÉCLAT COFFEE. All Rights Reserved.</p>
+      </div>
+   </footer>
+
+   <!-- モーダル -->
+   <div class="md" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-name" aria-hidden="true">
+      <div class="box">
+         <button class="x" id="m-close" aria-label="閉じる">&times;</button>
+         <div class="pic"><img id="m-img" src="" alt=""></div>
+         <div class="info">
+            <h3 id="m-name"></h3>
+            <p class="meta" id="m-roast"></p>
+            <p id="m-desc"></p>
+            <p><strong style="font-weight:500">風味：</strong><span id="m-notes"></span></p>
+            <div class="price">&yen;<span id="m-price"></span> <small style="font-size:12px">(税込 / 200g)</small></div>
+            <label class="fld" style="margin:0 0 16px">GRIND / 挽き目<select class="sel" id="m-grind"></select></label>
+            <button type="button" class="btn fill" id="m-add">カートに入れる</button>
+         </div>
+      </div>
+   </div>
+
+   <script src="common.js"></script>
+   <script>
+      (() => {
+         const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+         const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+         /* 1. モーションタイポグラフィ */
+         $$('.split').forEach(el => {
+            let n = 0;
+            const walk = node => [...node.childNodes].forEach(c => {
+               if (c.nodeType === 3) {
+                  const f = document.createDocumentFragment();
+                  [...c.textContent].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', n++); s.textContent = ch; f.appendChild(s) });
+                  c.replaceWith(f);
+               } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+            });
+            el.setAttribute('aria-label', el.textContent.trim()); walk(el);
+         });
+         const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target) } }), { threshold: .4 });
+         $$('.split').forEach(el => { if (!el.closest('.slide')) io.observe(el) });
+
+         /* 3. パララックス */
+         const px = $$('[data-speed]'); let tick = false;
+         const para = () => {
+            tick = false; if (reduce) return; const h = innerHeight;
+            px.forEach(img => {
+               const r = img.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) return;
+               const d = (r.top + r.height / 2 - h / 2); img.style.transform = `translate3d(0,${(-d * img.dataset.speed).toFixed(1)}px,0)`
+            })
+         };
+         addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(para) } }, { passive: true });
+         addEventListener('resize', para); para();
+
+         /* 4. スライドショー */
+         const hero = $('.hero'), slides = $$('.slide', hero), dots = $('.dots'); let cur = 0, timer;
+         slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', `スライド${i + 1}`); b.onclick = () => { go(i); auto() }; dots.appendChild(b) });
+         const go = i => {
+            cur = (i + slides.length) % slides.length;
+            slides.forEach((s, k) => { s.classList.toggle('active', k === cur); $$('.split', s).forEach(t => t.classList.remove('is-in')) });
+            const t = $$('.split', slides[cur]); void hero.offsetWidth; t.forEach(x => x.classList.add('is-in'));
+            $$('button', dots).forEach((b, k) => { b.classList.remove('on'); if (k === cur) { void b.offsetWidth; b.classList.add('on') } });
+         };
+         const auto = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 6000) };
+         $('#prev').onclick = () => { go(cur - 1); auto() }; $('#next').onclick = () => { go(cur + 1); auto() };
+         hero.addEventListener('mouseenter', () => { clearInterval(timer); hero.classList.add('paused') });
+         hero.addEventListener('mouseleave', () => { hero.classList.remove('paused'); go(cur); auto() });
+         let sx = 0; hero.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+         hero.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 50) { go(cur + (d < 0 ? 1 : -1)); auto() } });
+         go(0); auto();
+
+         /* 5. モーダルウィンドウ */
+         const md = $('#modal'); let opener = null;
+         const mGrind = $('#m-grind');
+         mGrind.innerHTML = Object.entries(ECLAT.G).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+         $('#m-add').onclick = () => { ECLAT.add(opener.dataset.id, mGrind.value, 1); location.href = 'cart.html' };
+         const openM = b => {
+            opener = b; const d = b.dataset;
+            $('#m-name').textContent = d.name; $('#m-roast').textContent = d.roast; $('#m-desc').textContent = d.desc;
+            $('#m-notes').textContent = d.notes; $('#m-price').textContent = d.price;
+            const im = $('#m-img'); im.dataset.ph = ''; im.alt = d.name + ' のコーヒー豆パッケージ'; im.src = d.img;
+            mGrind.value = 'bean';
+            md.classList.add('open'); md.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); $('#m-close').focus();
+         };
+         const closeM = () => { md.classList.remove('open'); md.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); opener && opener.focus() };
+         $$('[data-modal]').forEach(b => b.onclick = () => openM(b));
+         $('#m-close').onclick = closeM;
+         md.addEventListener('click', e => { if (e.target === md) closeM() });
+         addEventListener('keydown', e => { if (e.key === 'Escape') { if (md.classList.contains('open')) closeM() } });
+
+         /* 6. アコーディオン(同時に開くのは1つ) */
+         $$('.acc>button').forEach(b => b.onclick = () => {
+            const open = b.getAttribute('aria-expanded') === 'true';
+            $$('.acc>button').forEach(x => { x.setAttribute('aria-expanded', 'false'); $('#' + x.getAttribute('aria-controls')).classList.remove('open') });
+            if (!open) { b.setAttribute('aria-expanded', 'true'); $('#' + b.getAttribute('aria-controls')).classList.add('open') }
+         });
+      })();
+   </script>
+</body>
+
+</html>

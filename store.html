@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+   <meta charset="UTF-8">
+   <title>ONLINE STORE | ÉCLAT COFFEE</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap"
+      rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   <header class="hd">
+      <div class="wrap in">
+         <a href="index.html#top" class="logo">ÉCLAT COFFEE<small>SPECIALTY COFFEE ROASTERS</small></a>
+         <nav class="nav" id="nav" aria-label="メインメニュー">
+            <ul>
+               <li style="--n:0"><a href="index.html#top">HOME</a></li>
+               <li style="--n:1"><a href="index.html#about">ABOUT</a></li>
+               <li style="--n:2"><a href="index.html#coffee">COFFEE</a></li>
+               <li style="--n:3"><a href="index.html#craft">OUR CRAFT</a></li>
+               <li style="--n:4"><a href="index.html#faq">FAQ</a></li>
+               <li style="--n:5"><a href="index.html#contact">CONTACT</a></li>
+               <li style="--n:6" class="sp"><a href="store.html">ONLINE STORE</a></li>
+            </ul>
+         </nav>
+         <div class="hd-r">
+            <a href="store.html" class="btn shop">ONLINE STORE</a>
+            <a href="cart.html" class="cartlink" aria-label="カート"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cl">CART</span><span class="cnt" hidden>0</span></a>
+            <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"
+               aria-controls="nav"><span></span><span></span><span></span></button>
+         </div>
+      </div>
+   </header>
+
+   <main>
+      <section class="pghd" id="top">
+         <p class="label">ONLINE STORE</p>
+         <h1>焙煎したての一杯を、ご自宅へ。</h1>
+         <p class="s">ご注文を受けてから焙煎し、翌営業日から3営業日以内に発送します。</p>
+      </section>
+
+      <section class="sec" style="background:var(--paper)">
+         <div class="wrap">
+            <div class="items" id="shop"></div>
+            <div class="strip">
+               <div>
+                  <h3>ご注文後に焙煎</h3>
+                  <p>翌営業日から3営業日以内に発送します。</p>
+               </div>
+               <div>
+                  <h3>豆でも粉でも</h3>
+                  <p>お使いの器具に合わせた挽き目をお選びいただけます。</p>
+               </div>
+               <div>
+                  <h3>ギフト包装</h3>
+                  <p>専用ギフトボックスとメッセージカードをご用意しています。</p>
+               </div>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <footer id="contact">
+      <div class="wrap">
+         <div class="logo">ÉCLAT COFFEE</div>
+         <p>一杯の、その先にある感動を。</p>
+         <p>© ÉCLAT COFFEE. All Rights Reserved.</p>
+      </div>
+   </footer>
+
+   <div class="toast" id="toast" role="status">カートに入れました<a href="cart.html">カートを見る</a></div>
+
+   <script src="common.js"></script>
+   <script>
+      (() => {
+         const E = ECLAT, $ = (s, r = document) => r.querySelector(s);
+         const gopts = Object.entries(E.G).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+         $('#shop').innerHTML = Object.entries(E.P).map(([id, p]) => `
+            <article class="pcard" data-id="${id}">
+               <div class="pic"><img src="${p.img}" alt="${p.name}"></div>
+               <div class="b">
+                  <p class="meta">${p.roast}</p>
+                  <h3>${p.name}</h3>
+                  <p class="d">${p.desc}</p>
+                  <p class="nt">風味：${p.notes}</p>
+                  <div class="price">${E.yen(p.price)} <small>（税込 / 200g）</small></div>
+                  <div class="opt">
+                     <label class="fld">GRIND / 挽き目<select class="sel">${gopts}</select></label>
+                     <div class="fld">QTY / 数量<div class="qty"><button type="button" data-d="-1" aria-label="数量を減らす">−</button><span class="n" aria-live="polite">1</span><button type="button" data-d="1" aria-label="数量を増やす">＋</button></div></div>
+                  </div>
+                  <button type="button" class="btn fill block add">カートに入れる</button>
+               </div>
+            </article>`).join('');
+
+         let tm; const toast = $('#toast');
+         $('#shop').addEventListener('click', e => {
+            const card = e.target.closest('.pcard'); if (!card) return;
+            const n = $('.n', card), d = e.target.closest('[data-d]');
+            if (d) n.textContent = Math.max(1, Math.min(E.MAX, +n.textContent + +d.dataset.d));
+            else if (e.target.closest('.add')) {
+               E.add(card.dataset.id, $('select', card).value, +n.textContent); n.textContent = 1;
+               toast.classList.add('show'); clearTimeout(tm); tm = setTimeout(() => toast.classList.remove('show'), 3500);
+            }
+         });
+      })();
+   </script>
+</body>
+
+</html>

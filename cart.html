@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+   <meta charset="UTF-8">
+   <title>CART | ÉCLAT COFFEE</title>
+   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&display=swap"
+      rel="stylesheet">
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   <header class="hd">
+      <div class="wrap in">
+         <a href="index.html#top" class="logo">ÉCLAT COFFEE<small>SPECIALTY COFFEE ROASTERS</small></a>
+         <nav class="nav" id="nav" aria-label="メインメニュー">
+            <ul>
+               <li style="--n:0"><a href="index.html#top">HOME</a></li>
+               <li style="--n:1"><a href="index.html#about">ABOUT</a></li>
+               <li style="--n:2"><a href="index.html#coffee">COFFEE</a></li>
+               <li style="--n:3"><a href="index.html#craft">OUR CRAFT</a></li>
+               <li style="--n:4"><a href="index.html#faq">FAQ</a></li>
+               <li style="--n:5"><a href="index.html#contact">CONTACT</a></li>
+               <li style="--n:6" class="sp"><a href="store.html">ONLINE STORE</a></li>
+            </ul>
+         </nav>
+         <div class="hd-r">
+            <a href="store.html" class="btn shop">ONLINE STORE</a>
+            <a href="cart.html" class="cartlink" aria-label="カート"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cl">CART</span><span class="cnt" hidden>0</span></a>
+            <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"
+               aria-controls="nav"><span></span><span></span><span></span></button>
+         </div>
+      </div>
+   </header>
+
+   <main>
+      <section class="pghd" id="top">
+         <p class="label">CART</p>
+         <h1>ショッピングカート</h1>
+      </section>
+
+      <section class="sec">
+         <div class="wrap">
+            <div class="empty" id="empty" hidden>
+               <p>カートに商品が入っていません。</p>
+               <a href="store.html" class="btn fill">コーヒーを見る</a>
+            </div>
+
+            <div class="cartgrid" id="filled" hidden>
+               <div id="lines"></div>
+               <aside class="sum">
+                  <h2>ご注文内容</h2>
+                  <div class="row"><span>商品点数</span><span id="s-n"></span></div>
+                  <div class="row"><span>小計（税込）</span><span id="s-sub"></span></div>
+                  <div class="row tot"><span>合計（税込）</span><span id="s-tot"></span></div>
+                  <label class="gift"><input type="checkbox" id="g-on">ギフト包装を希望する</label>
+                  <label class="fld" id="g-box" hidden>MESSAGE CARD / メッセージ（任意）<textarea class="sel" id="g-msg" rows="3" maxlength="120"></textarea></label>
+                  <button type="button" class="btn fill block" id="checkout">ご注文手続きへ</button>
+                  <a href="store.html" class="btn block">買い物を続ける</a>
+                  <p class="note">ご注文を受けてから焙煎し、翌営業日から3営業日以内に発送します。</p>
+               </aside>
+            </div>
+         </div>
+      </section>
+   </main>
+
+   <footer id="contact">
+      <div class="wrap">
+         <div class="logo">ÉCLAT COFFEE</div>
+         <p>一杯の、その先にある感動を。</p>
+         <p>© ÉCLAT COFFEE. All Rights Reserved.</p>
+      </div>
+   </footer>
+
+   <dialog class="dlg" id="dlg" aria-labelledby="dlg-t">
+      <h3 id="dlg-t">ご注文手続き</h3>
+      <p>このサイトは制作中のデモ版のため、実際のご注文・決済は行われません。</p>
+      <form method="dialog"><button class="btn fill">閉じる</button></form>
+   </dialog>
+
+   <script src="common.js"></script>
+   <script>
+      (() => {
+         const E = ECLAT, $ = s => document.querySelector(s);
+         const lines = $('#lines');
+         const render = () => {
+            const it = E.items();
+            $('#empty').hidden = it.length > 0; $('#filled').hidden = !it.length;
+            lines.innerHTML = it.map(l => `
+               <div class="line" data-i="${l.i}">
+                  <div class="pic"><img src="${l.p.img}" alt="${l.p.name}"></div>
+                  <div>
+                     <h3>${l.p.name}</h3>
+                     <p class="sub">${l.p.roast} ／ ${E.G[l.grind] || E.G.bean} ／ ${E.yen(l.p.price)}（200g）</p>
+                     <div class="ops">
+                        <div class="qty"><button type="button" data-d="-1" aria-label="数量を減らす">−</button><span class="n">${l.qty}</span><button type="button" data-d="1" aria-label="数量を増やす">＋</button></div>
+                        <button type="button" class="rm">削除</button>
+                     </div>
+                  </div>
+                  <div class="lt">${E.yen(l.p.price * l.qty)}</div>
+               </div>`).join('');
+            $('#s-n').textContent = E.count() + ' 点';
+            $('#s-sub').textContent = $('#s-tot').textContent = E.yen(E.total());
+         };
+         lines.addEventListener('click', e => {
+            const ln = e.target.closest('.line'); if (!ln) return;
+            const i = +ln.dataset.i, d = e.target.closest('[data-d]');
+            if (d) E.setQty(i, E.cart()[i].qty + +d.dataset.d);
+            else if (e.target.closest('.rm')) E.remove(i); else return;
+            render();
+         });
+
+         const g = E.gift(), on = $('#g-on'), msg = $('#g-msg'), box = $('#g-box');
+         on.checked = g.on; msg.value = g.msg || ''; box.hidden = !g.on;
+         const saveG = () => { box.hidden = !on.checked; E.setGift({ on: on.checked, msg: msg.value }) };
+         on.onchange = msg.oninput = saveG;
+
+         $('#checkout').onclick = () => $('#dlg').showModal();
+         addEventListener('storage', render); render();
+      })();
+   </script>
+</body>
+
+</html>
