@@ -11,6 +11,19 @@
    const G = { bean: '豆のまま', coarse: '粗挽き（プレス向け）', medium: '中挽き（ドリッパー向け）', fine: '細挽き（エスプレッソ向け）' };
    const MAX = 20, KEY = 'eclat_cart', GKEY = 'eclat_gift';
 
+   /* ---------- 店舗情報・料金(ここを書き換えると全ページに反映されます) ----------
+      ★ 店舗情報はダミー値です。公開前に必ず実際の情報へ書き換えてください。 */
+   const SHOP = {
+      seller: 'ÉCLAT COFFEE',
+      manager: '〇〇 〇〇',
+      address: '〒000-0000 〇〇県〇〇市〇〇町0-0-0',
+      tel: '000-0000-0000',
+      email: 'info@example.com',
+      hours: '平日 10:00〜17:00（土日祝・年末年始を除く）'
+   };
+   /* 料金(すべて税込・円): 送料 / 送料無料になる商品小計 / ギフト包装料(1回のご注文につき) */
+   const FEE = { ship: 660, freeFrom: 5000, gift: 330 };
+
    /* ---------- 画像が無い場合の仮画像 ---------- */
    const ph = img => {
       if (img.dataset.ph) return; img.dataset.ph = 1;
@@ -57,5 +70,16 @@
    const yen = n => '¥' + n.toLocaleString('ja-JP');
    addEventListener('storage', sync); sync();
 
-   window.ECLAT = { P, G, MAX, yen, cart, items, count, total, add, setQty, remove, gift, setGift, setNav };
+   const shipFee = sub => (sub <= 0 || sub >= FEE.freeFrom) ? 0 : FEE.ship;
+
+   /* ---------- data属性への差し込み(店舗情報・料金を各ページに表示) ---------- */
+   const bind = () => {
+      $$('[data-shop]').forEach(e => e.textContent = SHOP[e.dataset.shop]);
+      $$('[data-fee]').forEach(e => { const k = e.dataset.fee; e.textContent = k === 'max' ? MAX + '点' : yen(k === 'free' ? FEE.freeFrom : FEE[k]) });
+      $$('[data-mail]').forEach(e => e.href = 'mailto:' + SHOP.email);
+      $$('[data-tel]').forEach(e => e.href = 'tel:' + SHOP.tel.replace(/[^0-9+]/g, ''));
+   };
+   bind();
+
+   window.ECLAT = { P, G, MAX, SHOP, FEE, shipFee, bind, yen, cart, items, count, total, add, setQty, remove, gift, setGift, setNav };
 })();

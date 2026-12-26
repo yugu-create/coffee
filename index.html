@@ -106,38 +106,7 @@
          <p class="label">OUR COFFEE</p>
          <h2 class="t split">世界の個性を、一杯に。</h2>
          <p class="jp">SINGLE ORIGIN / BLEND / SEASONAL</p>
-         <div class="items">
-            <button class="card" data-modal data-id="ethiopia" data-name="ETHIOPIA YIRGACHEFFE" data-roast="LIGHT ROAST"
-               data-notes="ジャスミン、レモン、ピーチ" data-price="1,480"
-               data-desc="エチオピア南部の高地で育った豆。花のような香りと、紅茶を思わせる軽やかな酸味が特徴です。ハンドドリップで丁寧に淹れると、香りがいっそう広がります。"
-               data-img="e.png">
-               <div class="pic"><img src="e.png" alt=""></div>
-               <div class="b">
-                  <h3>ETHIOPIA YIRGACHEFFE</h3>
-                  <p class="nt">Light Roast | ジャスミン / レモン / ピーチ</p><span class="more">DETAIL</span>
-               </div>
-            </button>
-            <button class="card" data-modal data-id="colombia" data-name="COLOMBIA HUILA" data-roast="MEDIUM ROAST"
-               data-notes="キャラメル、オレンジ、ナッツ" data-price="1,380"
-               data-desc="コロンビア南部ウイラ県の豆。甘みと酸味のバランスがよく、毎日飲んでも飽きのこない味わいです。ミルクとの相性も良好です。"
-               data-img="f.png">
-               <div class="pic"><img src="f.png" alt=""></div>
-               <div class="b">
-                  <h3>COLOMBIA HUILA</h3>
-                  <p class="nt">Medium Roast | キャラメル / オレンジ / ナッツ</p><span class="more">DETAIL</span>
-               </div>
-            </button>
-            <button class="card" data-modal data-id="guatemala" data-name="GUATEMALA ANTIGUA" data-roast="MEDIUM-DARK ROAST"
-               data-notes="ダークチョコレート、ココア、スパイス" data-price="1,380"
-               data-desc="火山に囲まれたアンティグア地区の豆。深いコクとチョコレートのような余韻があり、ゆったり過ごす夜におすすめです。"
-               data-img="g.png">
-               <div class="pic"><img src="g.png" alt=""></div>
-               <div class="b">
-                  <h3>GUATEMALA ANTIGUA</h3>
-                  <p class="nt">Medium-Dark Roast | チョコレート / ココア / スパイス</p><span class="more">DETAIL</span>
-               </div>
-            </button>
-         </div>
+         <div class="items" id="menu"></div>
       </div>
    </section>
 
@@ -194,6 +163,13 @@
                   </div>
                </div>
             </div>
+            <div class="acc"><button aria-expanded="false" aria-controls="f5" id="b5">送料はいくらですか？</button>
+               <div class="pn" id="f5" role="region" aria-labelledby="b5">
+                  <div>
+                     <p>全国一律<span data-fee="ship"></span>（税込）です。商品小計が<span data-fee="free"></span>以上のご注文は送料無料です。</p>
+                  </div>
+               </div>
+            </div>
             <div class="acc"><button aria-expanded="false" aria-controls="f3" id="b3">おすすめの淹れ方を教えてください。</button>
                <div class="pn" id="f3" role="region" aria-labelledby="b3">
                   <div>
@@ -204,7 +180,7 @@
             <div class="acc"><button aria-expanded="false" aria-controls="f4" id="b4">ギフト包装はできますか？</button>
                <div class="pn" id="f4" role="region" aria-labelledby="b4">
                   <div>
-                     <p>専用のギフトボックスと、メッセージカードをご用意しています。ご注文時にお選びください。</p>
+                     <p>専用のギフトボックスと、メッセージカードをご用意しています。ご注文時にお選びください。料金は1回のご注文につき<span data-fee="gift"></span>（税込）です。</p>
                   </div>
                </div>
             </div>
@@ -212,10 +188,38 @@
       </div>
    </section>
 
-   <footer id="contact">
+   <section class="sec" id="contact" style="background:var(--paper)">
+      <div class="wrap cap">
+         <p class="label">CONTACT</p>
+         <h2 class="t split">お問い合わせ</h2>
+         <p class="jp">ご注文・商品・ギフトについて、お気軽にご連絡ください。</p>
+         <div class="contact">
+            <div class="ci">
+               <h3>MAIL</h3>
+               <p><a data-mail data-shop="email"></a></p>
+            </div>
+            <div class="ci">
+               <h3>TEL</h3>
+               <p><a data-tel data-shop="tel"></a></p>
+            </div>
+            <div class="ci">
+               <h3>HOURS</h3>
+               <p data-shop="hours"></p>
+            </div>
+         </div>
+         <a data-mail class="btn fill">メールで問い合わせる</a>
+      </div>
+   </section>
+
+   <footer>
       <div class="wrap">
          <div class="logo">ÉCLAT COFFEE</div>
          <p>一杯の、その先にある感動を。</p>
+         <ul class="flinks">
+            <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+            <li><a href="#contact">お問い合わせ</a></li>
+         </ul>
          <p>© ÉCLAT COFFEE. All Rights Reserved.</p>
       </div>
    </footer>
@@ -231,6 +235,7 @@
             <p id="m-desc"></p>
             <p><strong style="font-weight:500">風味：</strong><span id="m-notes"></span></p>
             <div class="price">&yen;<span id="m-price"></span> <small style="font-size:12px">(税込 / 200g)</small></div>
+            <p class="fee">送料 全国一律 <span data-fee="ship"></span>（税込）／<span data-fee="free"></span>以上のご注文で無料</p>
             <label class="fld" style="margin:0 0 16px">GRIND / 挽き目<select class="sel" id="m-grind"></select></label>
             <button type="button" class="btn fill" id="m-add">カートに入れる</button>
          </div>
@@ -293,14 +298,24 @@
          mGrind.innerHTML = Object.entries(ECLAT.G).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
          $('#m-add').onclick = () => { ECLAT.add(opener.dataset.id, mGrind.value, 1); location.href = 'cart.html' };
          const openM = b => {
-            opener = b; const d = b.dataset;
+            opener = b; const d = ECLAT.P[b.dataset.id];
             $('#m-name').textContent = d.name; $('#m-roast').textContent = d.roast; $('#m-desc').textContent = d.desc;
-            $('#m-notes').textContent = d.notes; $('#m-price').textContent = d.price;
+            $('#m-notes').textContent = d.notes; $('#m-price').textContent = d.price.toLocaleString('ja-JP');
             const im = $('#m-img'); im.dataset.ph = ''; im.alt = d.name + ' のコーヒー豆パッケージ'; im.src = d.img;
             mGrind.value = 'bean';
             md.classList.add('open'); md.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock'); $('#m-close').focus();
          };
          const closeM = () => { md.classList.remove('open'); md.setAttribute('aria-hidden', 'true'); document.body.classList.remove('lock'); opener && opener.focus() };
+         /* 商品カード(商品データは common.js の ECLAT.P が唯一の元データ) */
+         const cap = s => s.toLowerCase().replace(/(^|[ -])([a-z])/g, (m, a, c) => a + c.toUpperCase());
+         $('#menu').innerHTML = Object.entries(ECLAT.P).map(([id, p]) => `
+            <button class="card" data-modal data-id="${id}">
+               <div class="pic"><img src="${p.img}" alt=""></div>
+               <div class="b">
+                  <h3>${p.name}</h3>
+                  <p class="nt">${cap(p.roast)} | ${p.notes.replace(/、/g, ' / ')}</p><span class="more">DETAIL</span>
+               </div>
+            </button>`).join('');
          $$('[data-modal]').forEach(b => b.onclick = () => openM(b));
          $('#m-close').onclick = closeM;
          md.addEventListener('click', e => { if (e.target === md) closeM() });

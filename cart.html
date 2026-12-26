@@ -56,22 +56,30 @@
                   <h2>ご注文内容</h2>
                   <div class="row"><span>商品点数</span><span id="s-n"></span></div>
                   <div class="row"><span>小計（税込）</span><span id="s-sub"></span></div>
+                  <div class="row"><span>送料</span><span id="s-ship"></span></div>
+                  <div class="row" id="r-gift" hidden><span>ギフト包装</span><span id="s-gift"></span></div>
+                  <p class="free" id="s-free" hidden></p>
                   <div class="row tot"><span>合計（税込）</span><span id="s-tot"></span></div>
-                  <label class="gift"><input type="checkbox" id="g-on">ギフト包装を希望する</label>
+                  <label class="gift"><input type="checkbox" id="g-on"><span>ギフト包装を希望する（+<span data-fee="gift"></span>）</span></label>
                   <label class="fld" id="g-box" hidden>MESSAGE CARD / メッセージ（任意）<textarea class="sel" id="g-msg" rows="3" maxlength="120"></textarea></label>
                   <button type="button" class="btn fill block" id="checkout">ご注文手続きへ</button>
                   <a href="store.html" class="btn block">買い物を続ける</a>
-                  <p class="note">ご注文を受けてから焙煎し、翌営業日から3営業日以内に発送します。</p>
+                  <p class="note">ご注文を受けてから焙煎し、翌営業日から3営業日以内に発送します。送料は全国一律 <span data-fee="ship"></span>、<span data-fee="free"></span> 以上で無料です。ギフト包装料は1回のご注文につき <span data-fee="gift"></span> です（いずれも税込）。詳しくは<a href="tokushoho.html" style="border-bottom:1px solid var(--gold)">特定商取引法に基づく表記</a>をご確認ください。</p>
                </aside>
             </div>
          </div>
       </section>
    </main>
 
-   <footer id="contact">
+   <footer>
       <div class="wrap">
          <div class="logo">ÉCLAT COFFEE</div>
          <p>一杯の、その先にある感動を。</p>
+         <ul class="flinks">
+            <li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>
+            <li><a href="privacy.html">プライバシーポリシー</a></li>
+            <li><a href="index.html#contact">お問い合わせ</a></li>
+         </ul>
          <p>© ÉCLAT COFFEE. All Rights Reserved.</p>
       </div>
    </footer>
@@ -87,6 +95,14 @@
       (() => {
          const E = ECLAT, $ = s => document.querySelector(s);
          const lines = $('#lines');
+         const totals = () => {
+            const sub = E.total(), ship = E.shipFee(sub), gf = E.gift().on ? E.FEE.gift : 0, rest = E.FEE.freeFrom - sub;
+            $('#s-sub').textContent = E.yen(sub);
+            $('#s-ship').textContent = ship ? E.yen(ship) : '無料';
+            $('#r-gift').hidden = !gf; $('#s-gift').textContent = E.yen(gf);
+            $('#s-tot').textContent = E.yen(sub + ship + gf);
+            const fr = $('#s-free'); fr.hidden = !(sub > 0 && rest > 0); fr.textContent = 'あと ' + E.yen(rest) + ' のご注文で送料無料です。';
+         };
          const render = () => {
             const it = E.items();
             $('#empty').hidden = it.length > 0; $('#filled').hidden = !it.length;
@@ -104,7 +120,7 @@
                   <div class="lt">${E.yen(l.p.price * l.qty)}</div>
                </div>`).join('');
             $('#s-n').textContent = E.count() + ' 点';
-            $('#s-sub').textContent = $('#s-tot').textContent = E.yen(E.total());
+            totals();
          };
          lines.addEventListener('click', e => {
             const ln = e.target.closest('.line'); if (!ln) return;
@@ -116,7 +132,7 @@
 
          const g = E.gift(), on = $('#g-on'), msg = $('#g-msg'), box = $('#g-box');
          on.checked = g.on; msg.value = g.msg || ''; box.hidden = !g.on;
-         const saveG = () => { box.hidden = !on.checked; E.setGift({ on: on.checked, msg: msg.value }) };
+         const saveG = () => { box.hidden = !on.checked; E.setGift({ on: on.checked, msg: msg.value }); totals() };
          on.onchange = msg.oninput = saveG;
 
          $('#checkout').onclick = () => $('#dlg').showModal();
